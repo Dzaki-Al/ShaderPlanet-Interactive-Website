@@ -1,0 +1,293 @@
+:root {
+    --primary: rgb(0, 252, 252);
+    --dark: #111;
+    --light: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 1rem 4rem;
+    gap: 2rem;
+    position: fixed;
+    top: 0;
+}
+
+nav .logo {
+    width: 60px;
+}
+
+nav #hamburger-menu {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--light);
+}
+
+nav .menu {
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav .menu a {
+    color: var(--light);
+    position: relative;
+    transition: 0.5s;
+}
+
+nav .menu a:hover {
+    color: var(--light);
+}
+
+nav .menu a:after {
+    content: '';
+    width: 100%;
+    height: 2px;
+    background-color: var(--light);
+    border-radius: 16px;
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    transform-origin: bottom;
+    transform: scaleY(0);
+    transition: 0.5s;
+}
+
+nav .menu a:hover::after {
+    transform-origin: bottom;
+    transform: scaleY(1);
+}
+
+.tagline-container {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background-color: var(--dark);
+    /* background-image: url('../asset/bg.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: bottom; */
+    padding: 7rem;
+}
+
+.tagline-container .tagline {
+    color: var(--light);
+    font-size: 3.7rem;
+    font-weight: normal;
+    text-align: center;
+}
+
+.about-container,
+.our-games-container,
+.our-team-container {
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 100vh;
+}
+
+.about-container .about-title,
+.our-team-container .our-team-title {
+    border-bottom: 2px solid #333;
+    width: max-content;
+    margin: 0 auto 2rem auto;
+}
+
+.about-container p {
+    width: 80%;
+    margin: 0 auto;
+    font-size: 1.2rem;
+}
+
+.our-games-container {
+    background-color: var(--dark);
+    color: var(--light);
+}
+
+.our-games-container .our-games-title {
+    border-bottom: 2px solid var(--light);
+    width: max-content;
+    margin: 0 auto 2rem auto;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: minmax(220px, 0.7fr) 1.5fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.game-container .game-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+}
+
+.game-container .game-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.game-container .game-information {
+    width: 100%;
+    text-align: left;
+}
+
+.game-container .game-information .game-title {
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.game-container .game-information table {
+    margin-bottom: 0.5rem;
+}
+
+.game-container .game-information .game-desc {
+    text-align: justify;
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 4rem;
+    background-color: var(--light);
+    color: var(--dark);
+    gap: 1rem 2.5rem;
+    /* 1rem vertical gap when stacked, 2.5rem gap when side-by-side */
+}
+
+footer>p {
+    margin: 0;
+    white-space: nowrap;
+    /* Prevents the text from splitting into multiple lines */
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    /* Spacing between individual links */
+}
+
+.footer-links a {
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+@media(max-width: 768px) {
+    html {
+        font-size: 87%;
+    }
+
+    nav {
+        padding: 1rem 3rem;
+        justify-content: space-between;
+    }
+
+    nav #hamburger-menu {
+        display: flex;
+    }
+
+    nav .menu {
+        flex-direction: column;
+        position: fixed;
+        width: 200px;
+        height: 100%;
+        top: 91px;
+        right: -100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 1.5rem;
+        transition: 0.5s ease-in-out all;
+    }
+
+    nav .menu.active {
+        right: 0;
+    }
+
+    .tagline-container {
+        padding: 3rem;
+    }
+
+    .about-container,
+    .our-games-container,
+    .our-team-container {
+        padding: 3rem;
+        align-items: start;
+    }
+
+    .about-container .about-title,
+    .our-games-container .our-games-title {
+        margin-left: 0;
+    }
+
+    .about-container p {
+        width: 100%;
+        text-align: justify;
+    }
+
+    .game-container {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+@media(max-width: 450px) {
+    html {
+        font-size: 75%;
+    }
+
+    nav {
+        padding: 1rem 2rem;
+    }
+
+    nav .menu {
+        top: 87px;
+    }
+
+    .tagline-container {
+        padding: 2rem;
+    }
+
+    .tagline-container .tagline {
+        font-size: 3rem;
+    }
+
+    .about-container,
+    .our-games-container,
+    .our-team-container {
+        padding: 2rem;
+    }
+}
